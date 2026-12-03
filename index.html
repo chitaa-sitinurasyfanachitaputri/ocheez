@@ -1,0 +1,336 @@
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #fff8fb;
+  color: #765365;
+}
+
+header {
+  background: #f9dce9;
+  padding: 18px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 800;
+  color: #c76d96;
+}
+
+nav a {
+  text-decoration: none;
+  color: #9e5579;
+  margin-left: 20px;
+  font-size: 14px;
+}
+
+.hero {
+  padding: 85px 20px;
+  text-align: center;
+  background: linear-gradient(135deg,#ffe8f1,#fff3e9,#f9e4f3);
+}
+
+.hero h1 {
+  font-size: 48px;
+  color: #c66c94;
+}
+
+.hero p {
+  margin: 15px;
+  font-size: 16px;
+}
+
+.hero button, .order-btn {
+  border: none;
+  padding: 13px 25px;
+  border-radius: 30px;
+  background: #d985a8;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.07);
+  background: #bd638b;
+}
+
+.section {
+  padding: 60px 8%;
+  text-align: center;
+}
+
+.section h2 {
+  color: #c66c94;
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 25px;
+  margin-top: 35px;
+}
+
+.card {
+  background: white;
+  border-radius: 25px;
+  padding: 20px;
+  box-shadow: 0 5px 20px #e9cbd9;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
+
+.card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+.card h3 {
+  color: #c66c94;
+  margin: 15px 0 5px;
+}
+
+.price {
+  color: #bd648d;
+  font-weight: 800;
+  margin: 10px;
+}
+
+.card button {
+  padding: 10px 20px;
+  border: none;
+  background: #f4c6d9;
+  color: #8d4568;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.about {
+  background: #fce8f0;
+  padding: 55px 20px;
+  text-align: center;
+}
+
+.contact {
+  background: #fff1f6;
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.contact p {
+  margin: 10px;
+}
+
+footer {
+  background: #e9b9ce;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+.cart {
+  background: white;
+  padding: 22px;
+  max-width: 500px;
+  margin: 30px auto;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px #efd5e0;
+}
+
+.cart button {
+  margin-top: 15px;
+}
+
+#cart-list {
+  text-align: left;
+  margin: 15px;
+}
+
+@media(max-width:600px) {
+  header { flex-direction: column; gap: 10px; }
+  nav a { margin: 7px; }
+  .hero h1 { font-size: 36px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">♡ OCHEEZ ♡</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>Welcome to OCHEEZ! 🍓</h1>
+  <p>Sweet, Creamy, and Full of Happiness ♡</p>
+  <p>Rasakan kelembutan Oreo Cheese dalam setiap suapan!</p>
+  <button onclick="document.getElementById('menu').scrollIntoView()">
+    Explore Our Menu ♡
+  </button>
+</section>
+
+<section class="section" id="menu">
+  <h2>୨୧ Our Sweet Menu ୨୧</h2>
+  <p>Pilih rasa favoritmu!</p>
+
+  <div class="products">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo- strawberry" alt="Strawberry Oreo Cheese"
+      onerror="this.src='https://placehold.co/400x300/f9dce9/c66c94?text=Strawberry+Ocheez'">
+      <h3>🍓 Strawberry</h3>
+      <p>Manis dan creamy dengan rasa strawberry.</p>
+      <div class="price">Rp10.000</div>
+      <button onclick="addCart('Strawberry')">Add to Cart ♡</button>
+    </div>
+
+    <div class="card">
+      <img src="https://placehold.co/400x300/e9d8d0/795c50?text=Oreo+Original" alt="Oreo Original">
+      <h3>🍪 Oreo Original</h3>
+      <p>Perpaduan Oreo dan cream cheese yang lezat.</p>
+      <div class="price">Rp10.000</div>
+      <button onclick="addCart('Oreo Original')">Add to Cart ♡</button>
+    </div>
+
+    <div class="card">
+      <img src="https://placehold.co/400x300/e8c9bb/79503f?text=Choco+Ocheez" alt="Choco">
+      <h3>🍫 Choco</h3>
+      <p>Rasa cokelat yang manis dan lembut.</p>
+      <div class="price">Rp10.000</div>
+      <button onclick="addCart('Choco')">Add to Cart ♡</button>
+    </div>
+
+  </div>
+
+  <div class="cart">
+    <h2>🛒 My Shopping Cart</h2>
+    <div id="cart-list">Belum ada pesanan ♡</div>
+    <h3>Total: Rp<span id="total">0</span></h3>
+    <button class="order-btn" onclick="checkout()">
+      Order via WhatsApp 💌
+    </button>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <h2>About OCHEEZ ♡</h2>
+  <p>
+    OCHEEZ adalah brand dessert Oreo Cheese yang dibuat
+    dengan penuh cinta oleh Chita.
+  </p>
+  <p>
+    Menghadirkan tiga pilihan rasa spesial:
+    Strawberry, Oreo Original, dan Choco.
+  </p>
+  <p>Made with Love, Served with Happiness! 🎀</p>
+</section>
+
+<section class="section">
+  <h2>Our Price 🎀</h2>
+  <h3>Rp10.000 / Pack</h3>
+  <p>Ukuran 200 ml</p>
+  <p>Fresh, Creamy & Delicious!</p>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Contact Us 💌</h2>
+  <p>👩🏻 Owner: Chita</p>
+  <p>📱 WhatsApp: 085767549355</p>
+  <p>📍 Address: [Isi alamat tokomu]</p>
+  <p>📧 Email: [Isi email tokomu]</p>
+  <p>Jangan lupa order OCHEEZ kesukaanmu! ♡</p>
+</section>
+
+<footer>
+  <p>© 2026 OCHEEZ by Chita ♡</p>
+  <p>Sweetness in Every Spoon! 🍓</p>
+</footer>
+
+<script>
+let cart = {};
+
+function addCart(name) {
+  cart[name] = (cart[name] || 0) + 1;
+  updateCart();
+}
+
+function updateCart() {
+  let list = document.getElementById("cart-list");
+  let total = 0;
+  list.innerHTML = "";
+
+  for (let item in cart) {
+    let subtotal = cart[item] * 10000;
+    total += subtotal;
+
+    list.innerHTML += `
+      <p>${item} x ${cart[item]} 
+      = Rp${subtotal.toLocaleString("id-ID")}</p>
+    `;
+  }
+
+  if (total === 0) {
+    list.innerHTML = "Belum ada pesanan ♡";
+  }
+
+  document.getElementById("total").innerText =
+    total.toLocaleString("id-ID");
+}
+
+function checkout() {
+  let items = "";
+  let total = 0;
+
+  for (let item in cart) {
+    items += `- ${item} x ${cart[item]}%0A`;
+    total += cart[item] * 10000;
+  }
+
+  if (total === 0) {
+    alert("Pilih menu dulu ya! ♡");
+    return;
+  }
+
+  let phone = "6285767549355";
+
+  let message =
+    `Halo OCHEEZ! Aku mau pesan:%0A${items}%0ATotal: Rp${total.toLocaleString("id-ID")}%0A%0ANama:%0AAlamat:`;
+
+  window.open(
+    `https://wa.me/${phone}?text=${message}`,
+    "_blank"
+  );
+}
+</script>
+
+</body>
+</html>
